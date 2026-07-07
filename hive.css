@@ -1,0 +1,132 @@
+.hive-gate {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 6rem 2rem;
+  color: var(--muted);
+}
+
+.hive-gate.visible {
+  display: flex;
+}
+
+.hive-console {
+  display: none;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+  gap: 2.5rem;
+  flex-direction: column;
+}
+
+.hive-console.visible {
+  display: flex;
+}
+
+.hive-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+}
+
+.hive-panel h2 {
+  font-size: 1.15rem;
+  margin-bottom: 1.4rem;
+}
+
+.hive-grid-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.hive-panel label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.4rem;
+}
+
+.hive-panel input,
+.hive-panel select {
+  width: 100%;
+  background: var(--panel-raised);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  font-family: inherit;
+  margin-bottom: 1rem;
+}
+
+.image-drop {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.image-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.preview-thumb {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--line);
+}
+
+.hive-feedback {
+  color: var(--gold);
+  font-size: 0.85rem;
+  min-height: 1.2rem;
+  margin-top: 0.6rem;
+}
+
+.hive-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hive-row:last-child {
+  border-bottom: none;
+}
+
+.hive-row-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--panel-raised);
+  flex-shrink: 0;
+}
+
+.hive-row-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.2rem;
+}
+
+.hive-row-info span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: "JetBrains Mono", monospace;
+}

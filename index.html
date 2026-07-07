@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Autohive | Car Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img src="logo.jpg" alt="Autohive" class="brand-mark" />
+    Autohive Car Connect
+  </div>
+  <div class="nav-wrap">
+    <nav class="nav-links" id="navLinks">
+      <a href="#cars">Browse cars</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="hive.html">Sell with us</a>
+    </nav>
+    <div class="header-right"></div>
+      <button class="cart-btn" id="cartBtn">
+        Cart<span class="cart-count" id="cartCount">0</span>
+      </button>
+      <div id="accountArea">
+        <button class="btn-gold" id="openAuthBtn" onclick="openAuthModal()">Sign in</button>
+      </div>
+      <button class="hamburger" id="hamburgerBtn">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">Car Connect</p>
+  <h1>Welcome to Autohive</h1>
+  <p>Browse verified listings, compare models, and connect with the right car for you. Brand new, foreign used, or locally used; sorted your way.</p>
+</section>
+
+<div class="console" id="cars">
+  <select id="filterModel"></select>
+  <select id="filterYear"></select>
+  <select id="filterCondition">
+    <option value="all">All conditions</option>
+    <option value="brand_new">Brand New</option>
+    <option value="foreign_used">Foreign Used</option>
+    <option value="locally_used">Locally Used</option>
+  </select>
+  <select id="sortBy">
+    <option value="default">Sort by</option>
+    <option value="price_asc">Price: Low to High</option>
+    <option value="price_desc">Price: High to Low</option>
+    <option value="year_desc">Year: Newest First</option>
+    <option value="year_asc">Year: Oldest First</option>
+  </select>
+</div>
+
+<main>
+  <div class="car-grid" id="carGrid"></div>
+  <div class="empty-state" id="emptyState">
+    <h3>No cars match those filters</h3>
+    <p>Try widening your search.</p>
+  </div>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div>
+    <p class="footer-brand">Autohive</p>
+    <p>Your trusted car connect marketplace.</p>
+  </div>
+  <div class="footer-cols">
+    <div>
+      <strong>Explore</strong>
+      <a href="#cars">Browse cars</a>
+      <a href="#about">About</a>
+      <a href="hive.html">Sell with us</a>
+    </div>
+    <div>
+      <strong>Support</strong>
+      <a href="mailto:hello@autohive.africa">hello@autohive.africa</a>
+      <a href="tel:+254700000000">+254 700 000 000</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="cartModal">
+  <div class="cart-panel">
+    <button class="auth-close" id="cartCloseBtn">&times;</button>
+    <h2>Your cart</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal"></div>
+    <button class="btn-gold" id="checkoutBtn" style="width:100%">Place order</button>
+    <div class="hive-feedback" id="cartFeedback"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="authModal">
+  <div class="auth-panel" id="authPanel">
+    <button class="auth-close" id="authCloseBtn">&times;</button>
+    <h2 id="authTitle">Sign in to Autohive</h2>
+    <button class="google-btn" id="googleSignInBtn">Continue with Google</button>
+    <div class="divider">or</div>
+    <div class="auth-feedback" id="authFeedback"></div>
+    <form id="authForm">
+      <label>Email</label>
+      <input type="email" id="authEmail" required />
+      <label>Password</label>
+      <input type="password" id="authPassword" required />
+      <button type="submit" class="btn-gold" id="authSubmitBtn" style="width:100%">Sign in</button>
+    </form>
+    <p class="auth-switch" id="authSwitchText">New here? <span onclick="toggleAuthMode()">Create an account</span></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabaseClient.js"></script>
+<script src="auth.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
